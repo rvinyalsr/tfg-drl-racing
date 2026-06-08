@@ -1,0 +1,40 @@
+project:
+  name: "tfg-drl-racing"
+
+experiment:
+  name: "ppo_offroad_finetune"
+  seed: 0
+  device: "auto"
+
+env:
+  id: "CarRacing-v3"
+  n_envs: 1
+  frame_stack: 4
+  offroad_penalty:
+    enabled: true
+    min_onroad_wheels: 2
+    grace_steps: 12
+    penalty_per_step: 0.3
+    terminate_after_steps: 90
+    terminal_penalty: 25.0
+
+algo:
+  name: "PPO"
+  policy: "CnnPolicy"
+  total_timesteps: 500000
+  #learning_rate: 0.00005
+  learning_rate: 0.000025
+  n_steps: 1024
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+eval:
+  n_eval_episodes: 10
+  eval_freq: 25000
+  deterministic: true

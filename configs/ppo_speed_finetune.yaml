@@ -1,0 +1,33 @@
+project:
+  name: "tfg-drl-racing"
+
+experiment:
+  name: "ppo_finetune_speed"
+  seed: 1
+  device: "auto"
+
+env:
+  id: "CarRacing-v3"
+  n_envs: 1
+  frame_stack: 4
+
+algo:
+  name: "PPO"
+  policy: "CnnPolicy"
+  total_timesteps: 1000000
+  #learning_rate: 0.0001
+  learning_rate: 0.00005
+  n_steps: 1024
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+eval:
+  n_eval_episodes: 10
+  eval_freq: 25000
+  deterministic: true
